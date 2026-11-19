@@ -11,7 +11,7 @@ numeric message ID.
 Several highlights:
 
 - The **name** property of the `<schema>` XML node will be
-a default main namespace of the protocol code. The code generated has a
+a default main namespace of the protocol code. The code generator has a
 command line option to overwrite it.
 - The protocol endian is defined as **endian="big"** property of
 the main `<schema>` XML node.
@@ -134,7 +134,7 @@ the provided interface class passed as first template parameter.
 
 The inheritance hierarchy looks like this:
 ```
-(Msg1<TMsgBase>) --> (MessageBase<TMsgBase, ...>) --> TMsgBase
+(Msg1<TMsgBase>) --> (comms::MessageBase<TMsgBase, ...>) --> TMsgBase
 ```
 
 The **comms::MessageBase** class is there to **automatically** implement various operations of message payload as
@@ -247,7 +247,7 @@ static_assert(Message::hasRead(), "Missing polymorphic read");
 
 #### Polymorphic Write
 Usage of `comms::option::app::WriteIterator` option adds the following type and
-function to the message interface.
+functions to the message interface.
 ```cpp
 class Message
 {
@@ -263,7 +263,7 @@ public:
 
 protected:
     // To be provided by the derived class
-    virtual comms::ErrorStatus write(WriteIterator& iter, std::size_t len) const = 0;
+    virtual comms::ErrorStatus writeImpl(WriteIterator& iter, std::size_t len) const = 0;
 };
 ```
 It is very similar to the **polymorphic read** mentioned earlier.
@@ -285,7 +285,7 @@ static_assert(Message::hasWrite(), "Missing polymorphic write");
 
 #### Polymorphic Serialization Length Calculation.
 Usage of `comms::option::app::LengthInfoInterface` option adds the following interface
-function to the defined class.
+functions to the defined class.
 ```cpp
 class Message
 {
@@ -314,7 +314,7 @@ static_assert(Message::hasLength(), "Missing polymorphic length");
 
 #### Polymorphic Message ID Retrieval
 Usage of `comms::option::app::IdInfoInterface` option adds the following type and interface
-function to the defined class.
+functions to the defined class.
 ```cpp
 class Message
 {
@@ -345,7 +345,7 @@ static_assert(Message::hasGetId(), "Missing polymorphic getId");
 
 #### Polymorphic Message Name Retrieval
 Usage of `comms::option::app::NameInterface` option adds the following
-function to the message interface.
+functions to the message interface.
 ```cpp
 class Message
 {
@@ -358,7 +358,7 @@ public:
 
 protected:
     // To be provided by the derived class
-    virtual const char* name() const = 0;
+    virtual const char* nameImpl() const = 0;
 };
 ```
 The polymorphic name retrieval can be used in application when there is a
@@ -387,7 +387,7 @@ static_assert(std::has_virtual_destructor<Message>::value, "Destructor is not vi
 #### Other Polymorphic Functions
 The [comms::Message](https://commschamp.github.io/comms_doc/classcomms_1_1Message.html) supports other
 polymorphic functions that are not covered by this particular tutorial. They will be covered one by one
-along the way buy other tutorials when needed.
+along the way by other tutorials when needed.
 
 #### Processing I/O Input
 The `turorial1::ServerSession::processInputImpl()` virtual function is invoked
@@ -403,7 +403,7 @@ std::size_t ServerSession::processInputImpl(const std::uint8_t* buf, std::size_t
     return comms::processAllWithDispatch(buf, bufLen, m_frame, *this);
 }
 ```
-The **first** parameter to the function is pointer to input buffer. The **second**
+The **first** parameter to the function is an iterator over input buffer. The **second**
 one is the size of the buffer. The **third** is the frame object that is
 responsible to wrap / unwrap the transport information. The last (**fourth**)
 parameter is reference to the handling object, which must implement

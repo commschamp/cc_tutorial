@@ -19,11 +19,21 @@
             <bit name="B5" idx="5" />
             <bit name="B20" idx="20" />
         </set>
+
+        <set name="S4_4" length="1">
+            <bit name="B0" idx="0" />
+            <bit name="B1" idx="1" />
+            <bit name="B2" idx="2" />
+            <bit name="B3" idx="3" />
+            <mask name="M0" bits="B0 | B1" />
+            <mask name="M1" bits="B1 | B2 | B3" />
+        </set>
     </fields>
 
     <message name="Msg4" id="MsgId.M4" displayName="Message 4">
         <ref name="F1" field="S4_1" />
         <ref name="F2" field="S4_2" />
         <ref name="F3" field="S4_3" />
+        <ref name="F4" field="S4_4" />
     </message>
 </schema>

@@ -12,6 +12,7 @@
 #include "tutorial2/field/S4_1.h"
 #include "tutorial2/field/S4_2.h"
 #include "tutorial2/field/S4_3.h"
+#include "tutorial2/field/S4_4.h"
 #include "tutorial2/message/Msg4Common.h"
 #include "tutorial2/options/DefaultOptions.h"
 
@@ -88,11 +89,32 @@ struct Msg4Fields
         }
     };
 
+    /// @brief Definition of <b>"F4"</b> field.
+    class F4 : public
+        tutorial2::field::S4_4<
+            TOpt,
+            comms::option::def::HasName
+        >
+    {
+        using Base =
+            tutorial2::field::S4_4<
+                TOpt,
+                comms::option::def::HasName
+            >;
+    public:
+        /// @brief Name of the field.
+        static const char* name()
+        {
+            return tutorial2::message::Msg4FieldsCommon::F4Common::name();
+        }
+    };
+
     /// @brief All the fields bundled in std::tuple.
     using All = std::tuple<
         F1,
         F2,
-        F3
+        F3,
+        F4
     >;
 };
 
@@ -135,17 +157,20 @@ public:
     ///         for @ref Msg4Fields::F2 field.
     ///     @li @b FieldIdx_f3 index, @b Field_f3 type and @b field_f3() access fuction
     ///         for @ref Msg4Fields::F3 field.
+    ///     @li @b FieldIdx_f4 index, @b Field_f4 type and @b field_f4() access fuction
+    ///         for @ref Msg4Fields::F4 field.
     COMMS_MSG_FIELDS_NAMES(
         f1,
         f2,
-        f3
+        f3,
+        f4
     );
 
     // Compile time check for serialisation length.
     static const std::size_t MsgMinLen = Base::doMinLength();
     static const std::size_t MsgMaxLen = Base::doMaxLength();
-    static_assert(MsgMinLen == 6, "Unexpected min serialisation length");
-    static_assert(MsgMaxLen == 6, "Unexpected max serialisation length");
+    static_assert(MsgMinLen == 7, "Unexpected min serialisation length");
+    static_assert(MsgMaxLen == 7, "Unexpected max serialisation length");
 
     /// @brief Name of the message.
     static const char* doName()

@@ -9,6 +9,7 @@
 #include "tutorial2/field/S4_1Common.h"
 #include "tutorial2/field/S4_2Common.h"
 #include "tutorial2/field/S4_3Common.h"
+#include "tutorial2/field/S4_4Common.h"
 
 namespace tutorial2
 {
@@ -51,6 +52,17 @@ struct Msg4FieldsCommon
         static const char* name()
         {
             return "F3";
+        }
+    };
+
+    /// @brief Common types and functions for
+    ///     @ref tutorial2::message::Msg4Fields::F4 field.
+    struct F4Common : public tutorial2::field::S4_4Common
+    {
+        /// @brief Name of the @ref tutorial2::message::Msg4Fields::F4 field.
+        static const char* name()
+        {
+            return "F4";
         }
     };
 };

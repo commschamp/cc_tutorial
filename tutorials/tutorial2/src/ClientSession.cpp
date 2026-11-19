@@ -65,6 +65,7 @@ void ClientSession::handle(Msg4& msg)
     printSetField(msg.field_f1());
     printSetField(msg.field_f2());
     printSetField(msg.field_f3());
+    printSetField(msg.field_f4());
     std::cout << std::endl;
 
     if (m_currentStage != CommsStage_Msg4) {
@@ -520,6 +521,9 @@ void ClientSession::sendMsg4()
     static_assert(Msg4::Field_f3::minLength() == 3U, "Invalid assumption");
     static_assert(Msg4::Field_f3::maxLength() == 3U, "Invalid assumption");
     assert(!msg.field_f3().valid());
+
+    msg.field_f4().setBits_M0();
+    assert(msg.field_f4().hasAllBitsSet_M0());
     sendMessage(msg);
 }
 
