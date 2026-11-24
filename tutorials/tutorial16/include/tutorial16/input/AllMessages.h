@@ -10,6 +10,7 @@
 #include "tutorial16/message/Msg2.h"
 #include "tutorial16/message/Msg3.h"
 #include "tutorial16/message/Msg4.h"
+#include "tutorial16/message/Msg5.h"
 #include "tutorial16/options/DefaultOptions.h"
 
 namespace tutorial16
@@ -27,7 +28,8 @@ using AllMessages =
         tutorial16::message::Msg1<TBase, TOpt>,
         tutorial16::message::Msg2<TBase, TOpt>,
         tutorial16::message::Msg3<TBase, TOpt>,
-        tutorial16::message::Msg4<TBase, TOpt>
+        tutorial16::message::Msg4<TBase, TOpt>,
+        tutorial16::message::Msg5<TBase, TOpt>
     >;
 
 } // namespace input
@@ -43,7 +45,8 @@ using AllMessages =
     using prefix_ ## Msg1 ## suffix_ = tutorial16::message::Msg1<interface_, opts_>; \
     using prefix_ ## Msg2 ## suffix_ = tutorial16::message::Msg2<interface_, opts_>; \
     using prefix_ ## Msg3 ## suffix_ = tutorial16::message::Msg3<interface_, opts_>; \
-    using prefix_ ## Msg4 ## suffix_ = tutorial16::message::Msg4<interface_, opts_>;
+    using prefix_ ## Msg4 ## suffix_ = tutorial16::message::Msg4<interface_, opts_>; \
+    using prefix_ ## Msg5 ## suffix_ = tutorial16::message::Msg5<interface_, opts_>;
 
 /// @brief Create type aliases for the all messages of the protocol using default options.
 /// @param prefix_ Prefix of the alias message type.

@@ -28,7 +28,7 @@ class MsgId : public
         tutorial16::field::MsgIdCommon::ValueType,
         TExtraOpts...,
         comms::option::def::HasName,
-        comms::option::def::ValidNumValueRange<1, 4>
+        comms::option::def::ValidNumValueRange<1, 5>
     >
 {
     using Base =
@@ -37,7 +37,7 @@ class MsgId : public
             tutorial16::field::MsgIdCommon::ValueType,
             TExtraOpts...,
             comms::option::def::HasName,
-            comms::option::def::ValidNumValueRange<1, 4>
+            comms::option::def::ValidNumValueRange<1, 5>
         >;
 public:
     /// @brief Re-definition of the value type.

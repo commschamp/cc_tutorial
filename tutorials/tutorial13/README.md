@@ -36,7 +36,7 @@ to be performed and `Msg1_2` created in case it is. Otherwise `Msg1_3` needs to 
 Note the existence of the **order** property assigned to every message. It specifies the
 order in which the message payload reads need to be attempted. The values must be unique
 for the message definitions sharing the same ID, but doesn't necessarily need to be sequential.
-The lower **order** number will insure that the relevant message definition will precede the other
+The lower **order** number will ensure that the relevant message definition will precede the other
 message definition with higher number in the input tuple (like [input::AllMessages](include/tutorial13/input/AllMessages.h))
 ```cpp
 template <typename TBase, typename TOpt = tutorial13::options::DefaultOptions>
@@ -53,7 +53,7 @@ identifies all the message types with the same numeric ID, creates appropriate m
 input tuple) and invokes its `read()` operation. If the latter is successful, then the appropriate message is considered to be found and
 returned without any additional attempt to create other messages. If the message payload `read()` operation fails, then the next message type
 in the list is attempted. Hence it is important in the cases like above to give the lower **order** number to the messages
-with longest payload.
+with longer payload.
 
 Another example is to have some special `type` field in message payload which specifies real type of the message:
 ```xml
@@ -73,8 +73,8 @@ Another example is to have some special `type` field in message payload which sp
 </message>
 ```
 Please note usage of **validValue** and **failOnInvalid** properties for the `Type` field definition. It is
-to insure that `read()` operation fails when the read value doesn't match. Also note usage of
-**defaultValue** property. It is needed to insure that when message object is default constructed
+to ensure that `read()` operation fails when the read value doesn't match. Also note usage of
+**defaultValue** property. It is needed to ensure that when message object is default constructed
 the `Type` field is to already have a proper value assigned without any need to have explicit boilerplate
 assignment code.
 

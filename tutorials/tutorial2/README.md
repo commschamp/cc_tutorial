@@ -29,7 +29,7 @@ set (schema_files
 )
 ```
 
-NOTE, that when splitting schema into multiple files, the **first**
+NOTE that when splitting schema into multiple files, the **first**
 processed file must properly define protocol name and endian (see
 [dsl/main.xml](dsl/main.xml)).
 ```xml
@@ -126,7 +126,7 @@ The mentioned `I1` field is defined inside
 template parameters independent definitions reside in
 [include/tutorial2/field/I1Common.h](include/tutorial2/field/I1Common.h)
 
-Note, that [dsl/msg1.xml](dsl/msg1.xml) file also contains definition of
+Note that [dsl/msg1.xml](dsl/msg1.xml) file also contains definition of
 a dummy field, which is not referenced anywhere.
 ```xml
 <int name="Dummy" type="uint8" description="Not referenced anywhere" />
@@ -648,7 +648,7 @@ void ClientSession::sendMsg2()
     sendMessage(msg);
 }
 ```
-Note, that sometimes there may be a need to assign value of different type
+Note that sometimes there may be a need to assign value of different type
 with a cast. The [COMMS Library](https://github.com/commschamp/comms)
 provides `comms::cast_assign()` stand-alone helper function which automatically casts the value
 on the right side of the assignment operation to appropriate type and assigns it
@@ -685,7 +685,7 @@ msg.field_f4().setValue(0xff);
 ----
 
 The definition of the enum fields also provides `valueName()` member function
-which allows retrieval of the human readable name of the current value. Note, that
+which allows retrieval of the human readable name of the current value. Note that
 by default the value's name is the value of **name** property of the `<validValue>`
 XML note, unless **displayName** property is set, which takes over.
 The usage of the `valueName()` member function is demonstrated inside
@@ -1352,8 +1352,8 @@ The **default** storage type of any `<string>` field is `std::string`.
 It can be replaced with interface compatible other type at compile time by the application being
 developed using one of the extension options. One of the later tutorials will cover this topic in detail.
 
-The **length** property can be used to specified **fixed** length. Note, that
-this property insures required number of bytes **on-the-wire**, not size of the
+The **length** property can be used to specify **fixed** length. Note that
+this property ensures required number of bytes **on-the-wire**, not size of the
 inner `std::string` (or some other string storage type being used) when field is
 default constructed.
 ```cpp
@@ -1508,8 +1508,8 @@ The **default** storage type of any `<data>` field is `std::vector<std::uint8_t>
 It can be replaced with interface compatible other type at compile time by the application being
 developed using one of the extension options. One of the later tutorials will cover this topic in detail.
 
-The **length** property can be used to specified **fixed** length. Note, that
-this property insures required number of bytes **on-the-wire**, not size of the
+The **length** property can be used to specify **fixed** length. Note that
+this property ensures required number of bytes **on-the-wire**, not size of the
 inner `std::vector` (or some other data storage type being used) when field is
 default constructed.
 ```cpp
@@ -1771,6 +1771,9 @@ The first defined `<bitfield>` field is ([B9_1](include/tutorial2/field/B9_1.h))
     ...
 </message>
 ```
+Every member of the `<bitfield>` is expected to specify its length in bits using
+the **bitLength** property.
+
 Similar to [&lt;bundle&gt;](#bundle-fields) field, the member fields
 can be listed as child XML elements of the `<bitfield>` node.
 
@@ -1883,7 +1886,7 @@ of the `<bitfield>` is defined as XML child element (like `<description>`
 in the example above), the member fields must be wrapped in `<members>`
 XML element.
 
-Please also note, that only [&lt;int&gt;](#int-fields), [&lt;enum&gt;](#enum-fields),
+Please also note that only [&lt;int&gt;](#int-fields), [&lt;enum&gt;](#enum-fields),
 and [&lt;set&gt;](#set-fields) fields (or [&lt;ref&gt;](#ref-fields) to them) can be members of [&lt;bitfield&gt;](#bitfield-fields),
 value of any other field cannot limit its length to number of bits.
 
@@ -1979,7 +1982,7 @@ field. The default constructed vector is empty. The code above creates and popul
 does the rest to ensure correct number of elements is serialized. The missing
 elements will be default constructed and their value is properly serialized.
 
-Also note, that accessing the vector element (`f1Vec[0]`) gives a reference to
+Also note that accessing the vector element (`f1Vec[0]`) gives a reference to
 the **field** object, not its storage value. To access the storage, there is a
 need to use additional `.value()` call.
 
@@ -2040,7 +2043,7 @@ The third defined `<list>` field is ([L10_3](include/tutorial2/field/L10_3.h)):
 It defines a list prefixed with 2 bytes of total serialization length of the whole list (the
 `<lengthPrefix>` XML child contains definition of the prefix field).
 
-Note, that `<list>` allows only single field as its element. In order to
+Note that `<list>` allows only single field as its element. In order to
 have multiple fields inside, they need to be bundled together as a single field
 using [&lt;bundle&gt;](#bundle-fields) field.
 
@@ -2131,7 +2134,7 @@ The assignment for of the **m2** member field value requires a bit of explanatio
 - `Msg10::Field_f4` is an alias to the `F4` field, which in turn extends the
 [L10_4](include/tutorial2/field/L10_4.h) list class.
 - Access to inner `ValueType` (`Msg10::Field_f4::ValueType`) provides a storage
-type, i.e. std::vector of stored bundle field.
+type, i.e. `std::vector` of stored bundle field.
 - Access to inner `value_type` of the storage vector (`Msg10::Field_f4::ValueType::value_type`)
 provides a type of the stored bundle element.
 - As was already mentioned in [&lt;bundle&gt; Fields](#bundle-fields) section, every
@@ -2149,7 +2152,7 @@ The `<variant>` fields abstract away a "union" of multiple other fields. They
 can initialize and hold only one instance of any member member fields at a time. The
 `<variant>` fields can be used to create a heterogeneous list of some properties,
 such as **key-value** pairs or **TLV** (type-length-value) triplets.
-Note, that working with `<variant>` fields is not simple and requires a bit deeper
+Note that working with `<variant>` fields is not simple and requires a bit of deeper
 understanding. It's a bit out of "introductory" scope of this tutorial. The `<variant>`
 field will be covered in depth in one of the later tutorials.
 
@@ -2160,7 +2163,7 @@ schema as well as in the generated code. The `<ref>` fields have been used
 throughout this tutorial as fields of the `<message>`-s and referenced
 ones in the global space.
 
-NOTE, that `<ref>` field can only reference freestanding fields (not members
+NOTE that `<ref>` field can only reference freestanding fields (not members
 of other `<message>`, `<bundle>`, or `<bitfield>`).
 
 There are a couple of extra aspects about `<ref>` that are worth emphasizing.
@@ -2220,15 +2223,18 @@ It's because the value of the **displayName** property of the `F11_1` field was
 inherited by the message field member as well.
 
 If we take a closer look at the generated C++ code of the described `Msg11` member field,
-we'll see that it is implemented as simple alias type to the defined external field
+we'll see that it is implemented as simple inheriting to the defined external field `struct`.
 ```cpp
 template <typename TOpt = tutorial2::options::DefaultOptions>
 struct Msg11Fields
 {
-    using F11_1 =
+    struct F11_1: public
         tutorial2::field::F11_1<
-            TOpt
-        >;
+            TOpt,
+            comms::option::def::HasName
+        >
+    {
+    };
     ...
 };
 ```
@@ -2276,10 +2282,13 @@ The field definition in the generated code looks like this:
 template <typename TOpt = tutorial2::options::DefaultOptions>
 struct Msg11Fields
 {
-    using F2 =
+    struct F2: public
         tutorial2::field::F11_2<
-            TOpt
-        >;
+            TOpt,
+            comms::option::def::HasName
+        >
+    {
+    };
     ...
 };
 ```
@@ -2340,7 +2349,7 @@ The **tentative** mode is a default one, it can be updated using **defaultMode**
 
 In the example above the field is constructed with **tentative** mode. If such field (without any further updates) is serialized
 (during write operation) no output is going to be produced. In case such field is deserialized (in read operation), then if there are some bytes left
-in the input buffer to be read the contained field is going to be deserialized, data in input buffer is going to be consumed and the mode with be changed to
+in the input buffer to be read the contained field is going to be deserialized, data in input buffer is going to be consumed and the mode will be changed to
 **exists**. If during the read operation the input buffer is empty, then the mode of such field is changed to be **missing** and no deserialization attempt
 for the contained field is going to be performed.
 
@@ -2376,7 +2385,7 @@ private:
     Mode m_mode = Mode::Tentative;
 };
 ```
-Note, that `ValueType` member type provided by any field abstraction is a type of the contained field. The access to the contained field
+Note that `ValueType` member type provided by any field abstraction is a type of the contained field. The access to the contained field
 can be acquired by calling either `value()` or `field()` member functions.
 
 There are also convenience wrapper member functions for all the available modes:
@@ -2518,7 +2527,7 @@ haven't been modified yet, while the `flags` have already been updated.
 - To bring message to the consistent state the `doRefresh()` **non-virtual** member function of the message is called.
 - After the call to `doRefresh()` the modes of `F2` and `F3` should be correct and are checked with `assert()` statements.
 
-Note, that it is possible to update the modes of `F2` and `F3` explicitly like code below, but such code is boilerplate and error-prone.
+Note that it is possible to update the modes of `F2` and `F3` explicitly like code below, but such code is boilerplate and error-prone.
 ```cpp
 msg.field_f2().setExists();
 msg.field_f3().setMissing();
@@ -2577,7 +2586,7 @@ protected:
     }
 };
 ```
-Note, that [comms::Message](https://commschamp.github.io/comms_doc/classcomms_1_1Message.html) provides a default
+Note that [comms::Message](https://commschamp.github.io/comms_doc/classcomms_1_1Message.html) provides a default
 implementation of virtual `refreshImpl()` which constantly return false.
 
 The [comms::MessageBase](https://commschamp.github.io/comms_doc/classcomms_1_1MessageBase.html) is expected

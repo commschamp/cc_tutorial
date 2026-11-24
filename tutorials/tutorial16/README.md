@@ -21,6 +21,7 @@ definition:
         <bit name="B1" idx="1" />
         <bit name="B2" idx="2" />
         <bit name="B3" idx="3" />
+        ...
     </set>
 
 </fields>
@@ -294,7 +295,7 @@ Multiple **construct** properties are supported as the `<construct>` child node 
     ...
 </message>
 ```
-The generated `Msg4` constructor code (in the [include/tutorial16/message/Msg4.h](include/tutorial16/message/Msg3.h))
+The generated `Msg4` constructor code (in the [include/tutorial16/message/Msg4.h](include/tutorial16/message/Msg4.h))
 looks like this:
 ```cpp
 Msg4()
@@ -370,6 +371,40 @@ comms::ErrorStatus doRead(TIter& iter, std::size_t len)
     bool validRead =
         ((Base::transportField_flags().getBitValue_B2()) &&
          (Base::transportField_flags().getBitValue_B3()));
+
+    if (!validRead) {
+        return comms::ErrorStatus::InvalidMsgData;
+    }
+
+    return Base::doRead(iter, len);
+}
+```
+
+Since version **v8.1** the [CommsDSL](https://github.com/commschamp/CommsDSL-Specification) specification the `<set>`
+field can bundle multiple bits into a single `<mask>`.
+```xml
+<set name="InterfaceFlags" length="1">
+    ...
+    <mask name="M0" bits="B1 | B3" />
+</set>
+```
+The masks can be referenced in condition statements.
+```xml
+<message name="Msg5" id="MsgId.M5" displayName="^Msg5Name" construct="%Flags.M0" constructAsReadCond="true" />
+```
+The relevant generated code of the `Msg5` message (in the [include/tutorial16/message/Msg5.h](include/tutorial16/message/Msg5.h))
+looks like this:
+```cpp
+Msg5()
+{
+    Base::transportField_flags().setBits_M0();
+}
+
+template <typename TIter>
+comms::ErrorStatus doRead(TIter& iter, std::size_t len)
+{
+    bool validRead =
+        Base::transportField_flags().hasAllBitsSet_M0();
 
     if (!validRead) {
         return comms::ErrorStatus::InvalidMsgData;

@@ -69,6 +69,7 @@ public:
             case 2 /* 0x2 */: return MsgPtr(new tutorial16::message::Msg2<TInterface, TProtOptions>);
             case 3 /* 0x3 */: return MsgPtr(new tutorial16::message::Msg3<TInterface, TProtOptions>);
             case 4 /* 0x4 */: return MsgPtr(new tutorial16::message::Msg4<TInterface, TProtOptions>);
+            case 5 /* 0x5 */: return MsgPtr(new tutorial16::message::Msg5<TInterface, TProtOptions>);
             default: break;
         }
 
@@ -101,6 +102,7 @@ public:
             case 2 /* 0x2 */: return 1;
             case 3 /* 0x3 */: return 1;
             case 4 /* 0x4 */: return 1;
+            case 5 /* 0x5 */: return 1;
             default: break;
         }
 

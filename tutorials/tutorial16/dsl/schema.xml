@@ -5,12 +5,14 @@
         <string name="Msg2Name" defaultValue="Message 2" />
         <string name="Msg3Name" defaultValue="Message 3" />
         <string name="Msg4Name" defaultValue="Message 4" />
+        <string name="Msg5Name" defaultValue="Message 5" />
 
         <enum name="MsgId" type="uint8" semanticType="messageId">
             <validValue name="M1" val="1" displayName="^Msg1Name" />
             <validValue name="M2" val="2" displayName="^Msg2Name" />
             <validValue name="M3" val="3" displayName="^Msg3Name" />
-            <validValue name="M4" val="4" displayName="^Msg3Name" />
+            <validValue name="M4" val="4" displayName="^Msg4Name" />
+            <validValue name="M5" val="5" displayName="^Msg5Name" />
         </enum>
 
         <set name="InterfaceFlags" length="1">
@@ -18,6 +20,7 @@
             <bit name="B1" idx="1" />
             <bit name="B2" idx="2" />
             <bit name="B3" idx="3" />
+            <mask name="M0" bits="B1 | B3" />
         </set>
 
     </fields>
@@ -73,4 +76,5 @@
         </fields>
     </message>
 
+    <message name="Msg5" id="MsgId.M5" displayName="^Msg5Name" construct="%Flags.M0" constructAsReadCond="true" />
 </schema>

@@ -59,6 +59,21 @@ public:
         B3
     );
 
+    /// @brief Mask M0
+    /// @details 
+    ///     Generates:
+    ///     @li Constant: `static const ValueType BitMask_M0`
+    ///     @li Function: `bool hasAllBitsSet_M0()`
+    ///     @li Function: `bool hasAnyBitsSet_M0()`
+    ///     @li Function: `bool hasAllBitsCleared_M0()`
+    ///     @li Function: `void setBits_M0()`
+    ///     @li Function: `void clearBits_M0()`
+    COMMS_BITMASK_MASK(
+        M0,
+        B1,
+        B3
+    );
+
     /// @brief Retrieve name of the bit.
     /// @see @ref tutorial16::field::InterfaceFlagsCommon::bitName().
     static const char* bitName(std::size_t idx)

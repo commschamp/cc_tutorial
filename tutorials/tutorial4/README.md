@@ -96,7 +96,7 @@ a `<list>` covered in one of the earlier tutorials.
     </list>
 </message>
 ```
-Note, that element field is defined in the global space in this example and hence can be
+Note that element field is defined in the global space in this example and hence can be
 referenced by the **element** XML attribute rather than being defined inside `<element>` child.
 
 Another valid definition of such message could be like this:
@@ -141,7 +141,7 @@ might contain. For every such name **X** the following is defined:
 - `deinitField_X()` - Member function to de-initialize (destruct) the help member **X**.
 - `accessField_X()` - Member function to access (via cast to appropriate type) held member of known type.
 
-Note, that `ValueType` inner type defined by every field class is a variant of
+Note that `ValueType` inner type defined by every field class is a variant of
 [std::aligned_storage](https://en.cppreference.com/w/cpp/types/aligned_storage) and should not be
 accessed directly via usual `.value()` member function. Instead, generated `initField_X()` and/or
 `accessField_X()` member functions need to be used to access the storage and perform the cast to
@@ -267,7 +267,7 @@ void ClientSession::handle(Msg1& msg)
 }
 ```
 The code above iterates over received `<variant>` fields in the list and dispatches them for
-proper processing using `currentFieldExec()` member function. Note, that at the time of the processing
+proper processing using `currentFieldExec()` member function. Note that at the time of the processing
 the `read()` operation has been successfully completed and the index of the member (**0** based) in
 order of their definition is held as a private data and can be retrieved using
 [comms::field::Variant::currentField()](https://commschamp.github.io/comms_doc/classcomms_1_1field_1_1Variant.html)
@@ -505,7 +505,7 @@ allow update of the value after the creation. It is necessary because
 to **false** is not functionally necessary, it is just recommended for more efficient code (there is no need to invoke
 validity check during read operation).
 
-Th **TLV** type of properties also allows reducing serialization length of some value types. The example of
+The **TLV** type of properties also allows reducing serialization length of some value types. The example of
 is is the definition of `Prop7`. The default serialization length of its `Val` member value (of `uint64` type) is 8 bytes.
 However, usage of **availableLengthLimit** property allows having less bytes when value is serialized if the
 stored value allows. The length of such serialization is controlled by the preceding `Length` member.
@@ -550,9 +550,9 @@ void ClientSession::sendMsg2()
 ```
 It looks very similar to the previously explained `sendMsg1()` (which worked with **Key-Value** type
 of properties) with one key difference of call to `doRefresh()` member function of the message object.
-It is required to bring the field contents into a **consistent** state. Note, that the code above
+It is required to bring the field contents into a **consistent** state. Note that the code above
 updates only values of `Val` member, while the value of the `Length` remains unchanged (default constructed as **0**).
-When such field is serialized, the other end may fail to deserialize such message correctly. There is a need
+When such field is serialized the other end may fail to deserialize such message correctly. There is a need
 to update the `Length` information in accordance with the value of the `Val` field that follows. The call
 to `doRefresh()` does exactly that. It is possible to update the `Length` information by other means, such
 as writing relevant explicit code, but such approach is obviously not recommended. It might create a boilerplate
@@ -613,7 +613,7 @@ dispatch held property into appropriate `ClientSession::handleProp()` member fun
 **SIDE NOTE**: The implementation of the `<variant>` field can be a bit heavy on the compiler. Having a
 `<variant>` field with a lot of members can cause a significant slow down of compilation times and consume
 a lot of memory during the compilation process. If it becomes a problem consider replacing a `<variant>`
-field definition with a sub-protocol (tought in the [tutorial27](../tutorial27)) as shown in the
+field definition with a sub-protocol (taught in the [tutorial27](../tutorial27)) as shown in the
 [howto11](../../howtos/howto11).
 
 ---

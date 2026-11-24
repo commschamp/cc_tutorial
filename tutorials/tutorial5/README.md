@@ -157,7 +157,7 @@ using Id =
         typename TOpt::frame::ClientToServerFrameLayers::Id
     >;
 ```
-Note, that [COMMS Library](https://github.com/commschamp/comms) implement message framing
+Note that [COMMS Library](https://github.com/commschamp/comms) implement message framing
 by folding layers, where one layer wraps another and keeps the latter as its private data member. Such architecture
 allows assembling a required framing out of multiple building blocks as well as
 having any extra logic **before** and **after** read/write operations are forwarded the the next layer
@@ -188,7 +188,7 @@ values after `<payload>`.
     <int name="SizeField" type="uint16" serOffset="2" displayOffset="2" />
 </size>
 ```
-Note, that in this particular tutorial the `SIZE` value in the framing represents remaining length until
+Note that in this particular tutorial the `SIZE` value in the framing represents remaining length until
 end of the message **including** checksum (which follows the `<payload>`). To satisfy this
 requirement, the **serOffset="2"** property has been used to add extra 2 bytes (length of the checksum) to the
 serialized value.
@@ -254,7 +254,7 @@ using Checksum =
         Size<TMessage, TAllMessages>
     >;
 ```
-Note, that the C++ class of `Checksum` layer needs to wrap all the other layers on which
+Note that the C++ class of `Checksum` layer needs to wrap all the other layers on which
 the checksum value is calculated. That's the reason while the `Checksum` wraps the `Size`.
 
 ## &lt;sync&gt; Layer
@@ -275,7 +275,7 @@ using Sync =
         Checksum<TMessage, TAllMessages>
     >;
 ```
-Note, that there is no real need to use **validValue** and/or **failOnInvalid** properties for the definition
+Note that there is no real need to use **validValue** and/or **failOnInvalid** properties for the definition
 of the `SyncField` to force the read operation to fail on invalid value. The implementation of the
 [comms::frame::SyncPrefixLayer](https://commschamp.github.io/comms_doc/classcomms_1_1frame_1_1SyncPrefixLayer.html)
 just compares the read field with the default constructed one and fails the read operation if they are
@@ -343,7 +343,7 @@ void ClientSession::sendMessage(const Message& msg)
     ...
 }
 ```
-The important code is listed above. Note, that the write operation uses
+The important code is listed above. Note that the write operation uses
 [output](https://en.cppreference.com/w/cpp/named_req/OutputIterator) iterator
 to write the code (`std::back_inserter(output)`) which cannot be returned back
 to and used to re-read the written data in order to calculate the checksum value
@@ -394,7 +394,7 @@ void ClientSession::handle(Message& msg)
 }
 
 ```
-Note, that the compiler still looks for the **best** match of the handling function to invoke when compiling code relevant for
+Note that the compiler still looks for the **best** match of the handling function to invoke when compiling code relevant for
 the message dispatch. In this particular case there is only one function to choose from. However,
 if you add a handling function with better type match say `void ClientSession::handle(Msg1& msg)`,
 then this function will be called to handle `Msg1` message instead of common one

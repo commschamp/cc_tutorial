@@ -67,6 +67,11 @@ auto dispatchMessage(
         using MsgType = tutorial16::message::Msg4<InterfaceType, TProtOptions>;
         return handler.handle(static_cast<MsgType&>(msg));
     }
+    case 5 /* 0x5 */:
+    {
+        using MsgType = tutorial16::message::Msg5<InterfaceType, TProtOptions>;
+        return handler.handle(static_cast<MsgType&>(msg));
+    }
     default:
         break;
     };

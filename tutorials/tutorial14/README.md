@@ -111,8 +111,12 @@ default generated code for this example won't do the required functionality. The
 files. The injected code finds its way into the official protocol generated code in
 [include/tutorial14/message/Msg1.h](include/tutorial14/message/Msg1.h)
 
+---
+
 **REMINDER**: The **refresh** functionality is expected to return `true` when the message state has been
 updated and `false` when nothing has changed.
+
+---
 
 When implementing custom **refresh** functionality it is a good practice to invoke the **refresh** implemented
 by the base class, just in case that the default refresh is **NOT** trivial. If it is, the extra unnecessary code will
@@ -160,6 +164,14 @@ The suffixes / extensions recognized by the code generator are:
 - **.append** - Extra code to be appended to the end of the generated file.
 - **.replace** - Completely replace the generated file with the provided one.
 - **.extend** - Forces generation of the original code but with appended **Orig** suffix to allow extension of the original class inside a replacing file.
+
+----
+
+**SIDE NOTE**: The newer versions of the [commsdsl2comms](https://github.com/commschamp/commsdsl) code generator have `--code-inject-comments`
+command line option. When used it will place various `// [CODE INJECT]: ` comment throughout the generated code to indicated places where
+a custom code can be injected and their respective file names and relative paths.
+
+----
 
 There are multiple **Msg2.h.X** files inside [dsl_src/include/tutorial14/message](dsl_src/include/tutorial14/message) folder that
 demonstrate usage of the most of the suffixes above and the injected code finds its way to
@@ -218,14 +230,7 @@ static const char* name() {...}
 
 ----
 
-**SIDE NOTE**: Injection of custom read / write/ refresh/ etc... functionalities are allowed only for message classes and
-**stand-alone** global fields. Currently overriding of the functionality of the member field defined inside `<message>`
-node is not supported. If there is any need for such override, there is a need to move the field into the global `<fields>`
-area and use `<ref>` field inside the `<message>` to reference the modified global one.
-
-----
-
-**ANOTHER SIDE NOTE**: Quite often just by the look at the message / field definition inside the schema it's
+**SIDE NOTE**: Quite often just by the look at the message / field definition inside the schema it's
 difficult or even impossible to determine whether the default implementation provided by the
 [COMMS Library](https://github.com/commschamp/comms) or the [commsdsl2comms](https://github.com/commschamp/commsdsl)
 code generator is correct or custom code injection is required. Since **v4.0** of the
@@ -244,7 +249,7 @@ All these properties can have one of the following values:
 
 - **any** (default) - Inject the custom code if exits, use default implementation if it's missing.
 - **replace** - Requires presence of the custom code for injection, the code generation reports error if the code is not found.
-- **extend** - Also requires presence of the custom code for injection (similar to **replace**, but the default
+- **extend** - Also requires presence of the custom code for injection. It is similar to **replace**, but the default
   code produced by the [commsdsl2comms](https://github.com/commschamp/commsdsl) needs to be present
   (renamed by adding "Orig" suffix to avoid names clash) and available for reuse in the new injected code.
 - **none** - The [commsdsl2comms](https://github.com/commschamp/commsdsl) code generator will ignore the

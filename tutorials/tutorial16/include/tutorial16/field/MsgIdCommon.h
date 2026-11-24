@@ -58,7 +58,8 @@ struct MsgIdCommon
             "Message 1",
             "Message 2",
             "Message 3",
-            "Message 3"
+            "Message 4",
+            "Message 5"
         };
         static const std::size_t MapSize = std::extent<decltype(Map)>::value;
 
