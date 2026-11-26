@@ -4,7 +4,7 @@ Reporting protocol version in one of the messages.
 This tutorial is a logical continuation of the [previous](../tutorial19) one. It demonstrates
 a protocol definition when client reports its version in one of the messages.
 
-Usually in such the **client** has a special `Connect` (or similar) message that reports
+Usually in such cases the **client** has a special `Connect` (or similar) message that reports
 its version to the **server**. The latter either adjusts its communication version to match
 the **client**'s (like in this tutorial) or reports its own version in some kind of
 acknowledgement response message.
@@ -31,8 +31,13 @@ The relevant parts of this tutorial [schema](dsl/schema.xml) looks like this:
     <ref field="Version" />
 </message>
 ```
+
+----
+
 **REMINDER**: The _version_ field (marked with `semanticType="version"`) is default constructed to have
 a value equal to the schema version (**5** in this tutorial).
+
+----
 
 This creates a problem for the **server** that was compiled with version **5** (with default value of
 the `Version` field inside the `<interface>` to be **5**), but the connected **client**
@@ -74,11 +79,16 @@ void ServerSession::handle(ConnectMsg& msg)
     m_frame.layer_version().pseudoField().value() = msg.field_version().value();
 }
 ```
+
+----
+
 **REMINDER**: The [frame](include/tutorial20/frame/Frame.h) definition uses
 `COMMS_FRAME_LAYERS_NAMES()` macro which assigns names to the used framing layers.
 The macro also generates `layer_*()` member functions for all the provided names to
 access relevant layer. As the result `m_frame.layer_version()` provides an access to the
 `Version` layer.
+
+----
 
 The pseudo `<value>` layer is defined with usage of
 [comms::option::def::PseudoValue](https://commschamp.github.io/comms_doc/options_8h.html) option.

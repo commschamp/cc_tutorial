@@ -99,8 +99,12 @@ message framing. In order to re-assign the value from the frame to the message o
     <payload name="Data" />
 </frame>
 ```
+----
+
 **REMINDER**: The value of **interfaceFieldName** property needs to contain a name of the
 field inside the `<interface>` to which it needs to be re-assigned.
+
+----
 
 Now it's time to take a closer look at the generated code. Let's take a look at the
 generated common interface class:

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema name="tutorial28" endian="system">
+    <fields>
+        <bundle name="B1" forceGen="true">
+            <int name="F1" type="uint16" />
+            <set name="F2" length="1">
+                <bit name="B0" idx="0" />
+                <bit name="B1" idx="1" />
+            </set>
+            <string name="F3">
+                <lengthPrefix>
+                    <int name="Length" type="uint8" />
+                </lengthPrefix>
+            </string>
+        </bundle>
+    </fields>
+</schema>

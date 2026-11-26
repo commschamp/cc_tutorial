@@ -135,7 +135,7 @@ public:
     );
 };
 ```
-Once the layer object is accesses its
+Once the layer object is accessed its
 [accessCachedField()](https://commschamp.github.io/comms_doc/classcomms_1_1frame_1_1ProtocolLayerBase.html)
 member function can be used to access appropriate field in the cached fields tuple.
 

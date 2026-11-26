@@ -129,4 +129,4 @@ for the sub-protocols division.
 - It is recommended to use different namespaces (`<ns>` XML node) to divide the protocol to sub-protocols.
 - The namespaces in schema are defined in the relevant sub-namespace and folder in the generated code.
 
-[Read Previous Tutorial](../tutorial26) &lt;-----------------------
+[Read Previous Tutorial](../tutorial26) &lt;-----------------------&gt; [Read Next Tutorial](../tutorial28)
