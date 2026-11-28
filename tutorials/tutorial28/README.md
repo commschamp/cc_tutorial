@@ -47,6 +47,7 @@ Let's take a closer look at the serialization of the `B1` field on the [client s
 ```cpp
 void ClientSession::sendB1()
 {
+    ...
     tutorial28::field::B1<> b1;
     b1.field_f1().value() = 0x1234;
     b1.field_f2().setBitValue_B1(true);

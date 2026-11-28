@@ -3,6 +3,8 @@
 #include <cassert>
 #include <iterator>
 
+#include "comms/CompileControl.h"
+
 #include "tutorial28/field/B1.h"
 
 namespace cc_tutorial
@@ -30,14 +32,14 @@ std::size_t ClientSession::processInputImpl(const std::uint8_t* buf, std::size_t
         auto es = field.read(iter, remLen);
         if (es == comms::ErrorStatus::NotEnoughData) {
             // Some more data needs to be received
-            break;
+            break;            
         }
 
         if (es != comms::ErrorStatus::Success) {
             // Something is wrong, skip one byte and try again
             ++consumed;
             continue;
-        }
+        }        
 
         // Iterator has been advanced, updated consumed counter
         consumed += static_cast<std::size_t>(std::distance(begIter, iter));
@@ -53,11 +55,18 @@ std::size_t ClientSession::processInputImpl(const std::uint8_t* buf, std::size_t
 
 void ClientSession::sendB1()
 {
+    COMMS_GNU_WARNING_PUSH
+#if COMMS_IS_GCC_13_OR_ABOVE && COMMS_IS_GCC_14_OR_BELOW && defined(NDEBUG)
+    // There are erroneous warnings produced by gcc-13 and gcc-14 when compiled with C++20
+    // and in release mode
+    COMMS_GNU_WARNING_DISABLE("-Wstringop-overflow")
+#endif // #if COMMS_IS_GCC_13_OR_ABOVE && COMMS_IS_GCC_14_OR_BELOW && defined(NDEBUG)        
+
     tutorial28::field::B1<> b1;
     b1.field_f1().value() = 0x1234;
     b1.field_f2().setBitValue_B1(true);
     b1.field_f3().value() = "hello";
-
+    
     std::vector<std::uint8_t> output(b1.length());
 
     auto writeIter = output.data();
@@ -67,6 +76,8 @@ void ClientSession::sendB1()
     auto written = static_cast<std::size_t>(std::distance(output.data(), writeIter));
     assert(written == output.size());
     sendOutput(output.data(), written);
+
+    COMMS_GNU_WARNING_POP
 }
 
 SessionPtr Session::createClient(boost_wrap::io& io)
