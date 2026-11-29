@@ -41,7 +41,7 @@ struct Msg4FieldsCommon
     };
 };
 
-/// @brief Common types and functions of 
+/// @brief Common types and functions of
 ///     @ref tutorial16::message::Msg4 message.
 struct Msg4Common
 {

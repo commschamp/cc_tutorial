@@ -44,7 +44,7 @@ struct Prop4FieldsCommon
     };
 };
 
-/// @brief Common types and functions of 
+/// @brief Common types and functions of
 ///     @ref howto11::var2::message::Prop4 message.
 struct Prop4Common
 {

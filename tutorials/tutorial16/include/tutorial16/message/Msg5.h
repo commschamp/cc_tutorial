@@ -55,6 +55,7 @@ class Msg5 : public
         >;
 
 public:
+    /// @brief Default constructor.
     Msg5()
     {
         Base::transportField_flags().setBits_M0();

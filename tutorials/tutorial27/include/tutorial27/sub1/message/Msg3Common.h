@@ -15,7 +15,7 @@ namespace sub1
 namespace message
 {
 
-/// @brief Common types and functions of 
+/// @brief Common types and functions of
 ///     @ref tutorial27::sub1::message::Msg3 message.
 struct Msg3Common
 {

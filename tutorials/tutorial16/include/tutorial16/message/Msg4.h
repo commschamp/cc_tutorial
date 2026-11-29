@@ -91,6 +91,7 @@ class Msg4 : public
         >;
 
 public:
+    /// @brief Default constructor.
     Msg4()
     {
         Base::transportField_flags().setBitValue_B2(true);

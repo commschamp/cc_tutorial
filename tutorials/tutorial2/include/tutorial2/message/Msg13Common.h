@@ -123,7 +123,7 @@ struct Msg13FieldsCommon
     };
 };
 
-/// @brief Common types and functions of 
+/// @brief Common types and functions of
 ///     @ref tutorial2::message::Msg13 message.
 struct Msg13Common
 {

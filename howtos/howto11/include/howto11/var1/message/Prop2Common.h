@@ -42,7 +42,7 @@ struct Prop2FieldsCommon
     };
 };
 
-/// @brief Common types and functions of 
+/// @brief Common types and functions of
 ///     @ref howto11::var1::message::Prop2 message.
 struct Prop2Common
 {

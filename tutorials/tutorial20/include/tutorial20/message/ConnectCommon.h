@@ -24,7 +24,7 @@ struct ConnectFieldsCommon
     using VersionCommon = tutorial20::field::VersionCommon;
 };
 
-/// @brief Common types and functions of 
+/// @brief Common types and functions of
 ///     @ref tutorial20::message::Connect message.
 struct ConnectCommon
 {

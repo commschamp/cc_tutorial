@@ -190,7 +190,7 @@ struct Msg2FieldsCommon
     using F4Val = F4Common::ValueType;
 };
 
-/// @brief Common types and functions of 
+/// @brief Common types and functions of
 ///     @ref tutorial2::message::Msg2 message.
 struct Msg2Common
 {

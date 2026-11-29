@@ -74,7 +74,7 @@ struct Msg15FieldsCommon
     };
 };
 
-/// @brief Common types and functions of 
+/// @brief Common types and functions of
 ///     @ref tutorial2::message::Msg15 message.
 struct Msg15Common
 {

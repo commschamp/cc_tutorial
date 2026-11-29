@@ -60,7 +60,7 @@ struct Prop3FieldsCommon
     };
 };
 
-/// @brief Common types and functions of 
+/// @brief Common types and functions of
 ///     @ref howto11::var1::message::Prop3 message.
 struct Prop3Common
 {

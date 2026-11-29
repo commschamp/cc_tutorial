@@ -29,7 +29,7 @@ struct MsgFieldsCommon
     };
 };
 
-/// @brief Common types and functions of 
+/// @brief Common types and functions of
 ///     @ref howto4::message::Msg message.
 struct MsgCommon
 {

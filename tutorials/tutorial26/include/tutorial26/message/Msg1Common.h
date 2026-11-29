@@ -12,7 +12,7 @@ namespace tutorial26
 namespace message
 {
 
-/// @brief Common types and functions of 
+/// @brief Common types and functions of
 ///     @ref tutorial26::message::Msg1 message.
 struct Msg1Common
 {
