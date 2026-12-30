@@ -107,7 +107,7 @@ class Flags : public
         Interface<>::TransportFieldIdx_flags,
         TNextLayer,
         TOptions...,
-        comms::option::def::ProtocolLayerSuppressReadUntilDataSplitForcing,
+        comms::option::def::FrameLayerSuppressReadUntilDataSplitForcing,
         comms::option::def::ExtendingClass<Flags<TField, TNextLayer, TOptions...> >
     >
 {
@@ -128,7 +128,7 @@ public:
     }
 };
 ```
-Note usage of the `comms::option::def::ProtocolLayerSuppressReadUntilDataSplitForcing` option is forcefully passed to the
+Note usage of the `comms::option::def::FrameLayerSuppressReadUntilDataSplitForcing` option is forcefully passed to the
 base class to suppress the described earlier attempt to split the read operation into two stages. The class definition also overrides
 the default implementation of the `reassignFieldValueToMsg()` to assign the read field's value to the pseudo layer,
 which follows the `ID` instead of assigning the value to the message object, which doesn't exist at this stage yet.

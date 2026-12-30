@@ -11,10 +11,10 @@ option (OPT_USE_SANITIZERS "Compile with sanitizers." OFF)
 
 #####################################################
 
-set (MIN_COMMSDSL_VERSION "8.2")
+set (MIN_COMMSDSL_VERSION "8.3")
 
 if ("${CMAKE_CXX_STANDARD}" STREQUAL "")
-    set(CMAKE_CXX_STANDARD 11)
+    set(CMAKE_CXX_STANDARD 17)
 endif ()
 
 if (("${CMAKE_VERSION}" VERSION_GREATER_EQUAL "3.30") AND

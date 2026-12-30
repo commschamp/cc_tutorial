@@ -26,7 +26,7 @@ class Flags : public
         Interface<>::TransportFieldIdx_flags,
         TNextLayer,
         TOptions...,
-        comms::option::def::ProtocolLayerSuppressReadUntilDataSplitForcing,
+        comms::option::def::FrameLayerSuppressReadUntilDataSplitForcing,
         comms::option::def::ExtendingClass<Flags<TField, TNextLayer, TOptions...> >
     >
 {
@@ -37,7 +37,7 @@ class Flags : public
             Interface<>::TransportFieldIdx_flags,
             TNextLayer,
             TOptions...,
-            comms::option::def::ProtocolLayerSuppressReadUntilDataSplitForcing,
+            comms::option::def::FrameLayerSuppressReadUntilDataSplitForcing,
             comms::option::def::ExtendingClass<Flags<TField, TNextLayer, TOptions...> >
         >;
 
