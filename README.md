@@ -143,15 +143,13 @@ $> make install
 $> cd C:\source\of\this\project
 $> mkdir build
 $> cd build
-$> cmake .. -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Release ^
-    -DCMAKE_INSTALL_PREFIX=%cd%/install ^
-    -DBOOST_ROOT="C:\Libraries\boost_1_65_1" -DBoost_USE_STATIC_LIBS=ON ^
+$> cmake .. -G "Visual Studio 17 2022" -A x64 ^
+    -DCMAKE_INSTALL_PREFIX=%cd%/install -DBOOST_ROOT="C:/local/boost_1_87_0" ^
     -DCMAKE_PREFIX_PATH=C:\path\to\comms -DCMAKE_PROGRAM_PATH=C:\path\to\commsdsl
-$> nmake install
+$> cmake --build . --config Release --target install
 ```
 
 # Tutorials
-
 - [tutorial1](../../tree/master/tutorials/tutorial1) - Introducing basic protocol definition, polymorphic message
   interfaces, and dispatching message object into appropriate handling function.
 - [tutorial2](../../tree/master/tutorials/tutorial2) - Introduction to message fields definitions and their usage.
@@ -197,4 +195,3 @@ $> nmake install
 - [howto9](../../tree/master/howtos/howto9) - Frame with checksum of the header.
 - [howto10](../../tree/master/howtos/howto10) - Dealing with "Read split is disallowed by at least one of the inner layers" static assertion.
 - [howto11](../../tree/master/howtos/howto11) - Replacing `<variant>` with sub-protocol.
-

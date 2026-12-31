@@ -8,8 +8,8 @@ on:
       - '**'
 
 env:
-  COMMS_TAG: v5.6
-  COMMSDSL_TAG: v8.2
+  COMMS_TAG: v6.0
+  COMMSDSL_TAG: v8.3
   WIN_BOOST_VERSION: "1.87.0"
   WIN_BOOST_DIR: "C:/local/boost_1_87_0"
 
@@ -21,7 +21,7 @@ jobs:
       matrix:
         type: [Debug, Release, MinSizeRel]
         cc_ver: [9, 10, 11, 12]
-        cpp: [11, 14, 17, 20]
+        cpp: [17, 20]
         exclude:
           - cc_ver: 12
             cpp: 20
@@ -76,8 +76,8 @@ jobs:
       fail-fast: false
       matrix:
         type: [Debug, Release, MinSizeRel]
-        cc_ver: [13, 14, 15]
-        cpp: [11, 14, 17, 20, 23]
+        cc_ver: [13, 14, 15, 16]
+        cpp: [17, 20, 23]
         exclude:
           - cc_ver: 13
             cpp: 23
@@ -132,7 +132,7 @@ jobs:
       matrix:
         type: [Debug, Release, MinSizeRel]
         cc_ver: [14, 15, 16]
-        cpp: [11, 14, 17, 20]
+        cpp: [17, 20]
         exclude:
           - cc_ver: 14
             cpp: 20
@@ -189,7 +189,7 @@ jobs:
       matrix:
         type: [Debug, Release, MinSizeRel]
         cc_ver: [17, 18, 19, 20, 22]
-        cpp: [11, 14, 17, 20, 23]
+        cpp: [17, 20, 23]
         exclude:
           - cc_ver: 17
             cpp: 23
@@ -244,7 +244,7 @@ jobs:
       matrix:
         type: [Debug, Release]
         arch: [x64]
-        cpp: [11, 14, 17, 20]
+        cpp: [17, 20]
 
     steps:
     - uses: actions/checkout@v4
@@ -297,7 +297,7 @@ jobs:
       matrix:
         type: [Debug, Release]
         arch: [x64]
-        cpp: [11, 14, 17, 20, 23]
+        cpp: [17, 20, 23]
 
     steps:
     - uses: actions/checkout@v4

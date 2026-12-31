@@ -19,9 +19,6 @@ public:
 
     using Base::Base;
 
-    // Return type of handle() member functions
-    using RetType = bool;
-
     // Common interface class for all the messages
     using Message =
         tutorial8::Message<
@@ -30,7 +27,7 @@ public:
             comms::option::app::LengthInfoInterface, // Polymorphic length calculation
             comms::option::app::IdInfoInterface, // Polymorphic message ID retrieval
             comms::option::app::NameInterface, // Polymorphic message name retrieval
-            comms::option::app::Handler<ClientSession> // Polymorphic dispatch
+            comms::option::app::Handler<ClientSession, bool> // Polymorphic dispatch
         >;
 
     // Definition of all the used message classes
